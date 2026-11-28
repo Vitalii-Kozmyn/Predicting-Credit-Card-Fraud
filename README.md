@@ -4,8 +4,6 @@ Binary classification of fraudulent card transactions with gradient boosting (Li
 
 **Result:** 5-fold CV ROC-AUC **0.947**, PR-AUC **0.513**, F1 **0.50** after threshold tuning (0.44 at the default threshold).
 
-> Kaggle public leaderboard score: `<add your score here>` · Notebook: `<add link here>`
-
 ---
 
 ## Problem and data
