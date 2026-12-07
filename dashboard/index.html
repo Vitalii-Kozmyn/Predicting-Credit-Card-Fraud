@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud Intelligence Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <strong>FraudIQ</strong>
+          <span>Risk analytics</span>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">▦</span><span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="model">
+          <span class="nav-icon">◫</span><span>Model</span>
+        </button>
+        <button class="nav-item" data-view="risk">
+          <span class="nav-icon">◉</span><span>Risk signals</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div>
+          <small>System</small>
+          <strong>Validation complete</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CONTROL DASHBOARD · 5-FOLD CV</p>
+          <h1>Fraud Detection Intelligence</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="dataset-pill">699,960 transactions</span>
+          <div class="avatar">VK</div>
+        </div>
+      </header>
+
+      <div class="dashboard">
+        <section class="hero-grid">
+          <article class="kpi-card emerald">
+            <div class="kpi-head"><span>ROC-AUC</span><span class="trend">+30× vs chance</span></div>
+            <strong>0.9474</strong>
+            <div class="kpi-foot"><span>Fold stability</span><b>±0.0024</b></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head"><span>PR-AUC</span><span class="muted">imbalanced data</span></div>
+            <strong>0.5130</strong>
+            <div class="kpi-foot"><span>Random baseline</span><b>0.0167</b></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head"><span>Fraud share</span><span class="risk-tag">LOW base rate</span></div>
+            <strong>1.67%</strong>
+            <div class="kpi-foot"><span>11,689 of 699,960</span><b>1:60</b></div>
+          </article>
+          <article class="kpi-card recommendation">
+            <div class="kpi-head"><span>Recommended model</span><span class="selected-dot"></span></div>
+            <strong>XGBoost</strong>
+            <div class="kpi-foot"><span>Training</span><b>9.0 min</b></div>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel threshold-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">OPERATING POINT</p>
+                <h2>Threshold optimization</h2>
+              </div>
+              <div class="segment" aria-label="Model threshold">
+                <button class="segment-btn active" data-threshold="best">Optimal · 0.25</button>
+                <button class="segment-btn" data-threshold="default">Default · 0.50</button>
+              </div>
+            </div>
+
+            <div class="threshold-content">
+              <div class="threshold-gauge">
+                <div class="gauge-ring" id="gaugeRing">
+                  <div class="gauge-inner">
+                    <span>F1-score</span>
+                    <strong id="gaugeF1">0.502</strong>
+                    <small id="gaugeDelta">+13.1% vs 0.5</small>
+                  </div>
+                </div>
+              </div>
+              <div class="threshold-metrics">
+                <div class="metric-row">
+                  <span><i class="dot emerald-dot"></i>Precision</span>
+                  <strong id="precisionValue">54.4%</strong>
+                </div>
+                <div class="bar"><span id="precisionBar" style="width:54.4%"></span></div>
+                <div class="metric-row">
+                  <span><i class="dot slate-dot"></i>Recall</span>
+                  <strong id="recallValue">46.5%</strong>
+                </div>
+                <div class="bar"><span id="recallBar" style="width:46.5%"></span></div>
+                <div class="threshold-callout">
+                  <span>Product decision</span>
+                  <p id="thresholdCopy">A precision/recall balance for broader fraud detection.</p>
+                </div>
+              </div>
+            </div>
+            <div class="threshold-chart">
+              <div class="chart-legend"><span><i class="legend-line emerald-line"></i>F1-score</span><span><i class="legend-line gray-line"></i>Recall</span></div>
+              <svg viewBox="0 0 640 108" role="img" aria-label="Precision recall and F1 threshold chart">
+                <g class="chart-grid">
+                  <line x1="30" y1="18" x2="620" y2="18"></line>
+                  <line x1="30" y1="54" x2="620" y2="54"></line>
+                  <line x1="30" y1="90" x2="620" y2="90"></line>
+                </g>
+                <polyline id="f1Chart" class="chart-poly f1-poly" points="30,73 94,46 178,34 326,58 474,70 620,82"></polyline>
+                <polyline id="recallChart" class="chart-poly recall-poly" points="30,22 94,36 178,48 326,70 474,78 620,88"></polyline>
+                <line id="thresholdMarker" class="threshold-marker" x1="178" y1="12" x2="178" y2="96"></line>
+                <circle id="thresholdMarkerDot" class="threshold-marker-dot" cx="178" cy="34" r="5"></circle>
+              </svg>
+              <div class="threshold-slider-row">
+                <label for="thresholdSlider">Threshold <b id="thresholdSliderValue">0.25</b></label>
+                <input id="thresholdSlider" type="range" min="0.10" max="0.90" value="0.25" step="0.01">
+              </div>
+            </div>
+          </article>
+
+          <article class="panel model-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">MODEL SELECTION</p>
+                <h2>Model comparison</h2>
+              </div>
+              <span class="winner-badge">WINNER</span>
+            </div>
+            <div class="model-list">
+              <div class="model-row selected">
+                <div class="model-name"><span class="model-icon">X</span><div><strong>XGBoost</strong><small>Selected for final submission</small></div></div>
+                <div class="model-stats"><span><small>ROC-AUC</small><b>0.9474</b></span><span><small>PR-AUC</small><b>0.5130</b></span><span><small>CV time</small><b>9.0m</b></span></div>
+              </div>
+              <div class="model-row">
+                <div class="model-name"><span class="model-icon light">L</span><div><strong>LightGBM</strong><small>Statistically equivalent</small></div></div>
+                <div class="model-stats"><span><small>ROC-AUC</small><b>0.9473</b></span><span><small>PR-AUC</small><b>0.5138</b></span><span><small>CV time</small><b>13.3m</b></span></div>
+              </div>
+              <div class="model-row cat">
+                <div class="model-name"><span class="model-icon muted-icon">C</span><div><strong>CatBoost</strong><small>Excluded by training cost</small></div></div>
+                <div class="model-stats"><span><small>CV time</small><b>10–12m/fold</b></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel risk-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">RISK SIGNALS</p>
+                <h2>Fraud risk signals</h2>
+              </div>
+              <button class="icon-btn" aria-label="Information">i</button>
+            </div>
+            <div class="risk-list">
+              <div class="risk-item">
+                <div class="risk-label"><span>IP / country mismatch</span><strong>16.5%</strong></div>
+                <div class="risk-track"><span style="width:100%"></span><i style="width:8.5%"></i></div>
+                <div class="risk-bench"><span>with flag</span><small>without flag 1.4%</small></div>
+              </div>
+              <div class="risk-item">
+                <div class="risk-label"><span>AI scam attempt</span><strong>15.2%</strong></div>
+                <div class="risk-track"><span style="width:92%"></span><i style="width:9.7%"></i></div>
+                <div class="risk-bench"><span>with flag</span><small>without flag 1.6%</small></div>
+              </div>
+              <div class="risk-item">
+                <div class="risk-label"><span>Merchant risk score</span><strong>↑ monotonic</strong></div>
+                <div class="risk-track score-track"><span style="width:78%"></span></div>
+                <div class="risk-bench"><span>increases within categories</span><small>review needed</small></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel merchant-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">CATEGORY EXPOSURE</p>
+                <h2>Risk by merchant category</h2>
+              </div>
+              <span class="baseline-chip">Average 1.67%</span>
+            </div>
+            <div class="bar-chart">
+              <div class="chart-row"><span>Gift Cards</span><div class="chart-track"><i style="width:100%"></i></div><strong>7.3%</strong></div>
+              <div class="chart-row"><span>Crypto Exchange</span><div class="chart-track"><i style="width:89%"></i></div><strong>6.5%</strong></div>
+              <div class="chart-row"><span>Gaming</span><div class="chart-track"><i style="width:75%"></i></div><strong>5.5%</strong></div>
+              <div class="chart-row muted-row"><span>Restaurants</span><div class="chart-track"><i style="width:19%"></i></div><strong>1.4%</strong></div>
+              <div class="chart-row muted-row"><span>Utilities</span><div class="chart-track"><i style="width:16%"></i></div><strong>1.1%</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="model-detail view-section" data-view-section="model" style="display:none">
+          <div class="detail-grid">
+            <article class="panel model-summary-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">WHY XGBOOST</p>
+                  <h2>Selected model rationale</h2>
+                </div>
+                <span class="winner-badge">FINAL MODEL</span>
+              </div>
+              <div class="rationale-grid">
+                <div class="rationale-item"><span>01</span><div><strong>Equal quality</strong><p>ROC-AUC differs by only 0.0001, below the fold-to-fold standard deviation of ±0.0024.</p></div></div>
+                <div class="rationale-item"><span>02</span><div><strong>Faster training</strong><p>XGBoost completed 5-fold CV in 9.0 minutes versus 13.3 minutes for LightGBM.</p></div></div>
+                <div class="rationale-item"><span>03</span><div><strong>Shallow trees</strong><p>Four-leaf shallow ensembles generalize better in a 1.67% positive-class dataset.</p></div></div>
+              </div>
+            </article>
+
+            <article class="panel validation-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">OUT-OF-FOLD VALIDATION</p>
+                  <h2>Fold stability</h2>
+                </div>
+                <span class="baseline-chip">Seed 101</span>
+              </div>
+              <div class="fold-chart">
+                <div class="fold-axis"><span>0.942</span><span>0.947</span><span>0.952</span></div>
+                <div class="fold-rows">
+                  <div class="fold-row"><span>Fold 1</span><div><i style="width:68%" title="0.94731"></i></div><strong>0.94731</strong></div>
+                  <div class="fold-row"><span>Fold 2</span><div><i style="width:100%" title="0.95125"></i></div><strong>0.95125</strong></div>
+                  <div class="fold-row"><span>Fold 3</span><div><i style="width:32%" title="0.94472"></i></div><strong>0.94472</strong></div>
+                  <div class="fold-row"><span>Fold 4</span><div><i style="width:38%" title="0.94516"></i></div><strong>0.94516</strong></div>
+                  <div class="fold-row"><span>Fold 5</span><div><i style="width:82%" title="0.94855"></i></div><strong>0.94855</strong></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel metrics-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">METRIC GUIDE</p>
+                <h2>How to interpret model performance</h2>
+              </div>
+            </div>
+            <div class="metric-guide">
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>ROC-AUC</strong><b>0.9474</b></div>
+                <p>Ranks a random fraud case above a random legitimate case in 94.74% of comparisons. It is robust but can look optimistic for highly imbalanced classes.</p>
+              </div>
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>PR-AUC</strong><b>0.5130</b></div>
+                <p>Measures precision across recall levels. Against a random baseline of 0.0167, the model is roughly <b>30× better</b> at ranking fraud.</p>
+              </div>
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>Precision</strong><b>54.4% @ 0.25</b></div>
+                <p>Share of alerts that are truly fraudulent. At 0.25, about 54 of 100 alerts should be genuine frauds; the rest are false alarms.</p>
+              </div>
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>Recall</strong><b>46.5% @ 0.25</b></div>
+                <p>Share of actual fraud cases detected. At 0.25, the model identifies about 47 of 100 fraudulent transactions.</p>
+              </div>
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>F1-score</strong><b>0.502 @ 0.25</b></div>
+                <p>Balances precision and recall. It improves from 0.443 at the default threshold to 0.502 after threshold tuning.</p>
+              </div>
+              <div class="metric-guide-item">
+                <div class="metric-guide-top"><strong>Threshold</strong><b>≈0.25</b></div>
+                <p>A case is marked fraud when predicted probability reaches the threshold. Lower values catch more fraud but generate more alerts.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="detail-grid final-grid">
+            <article class="panel operating-panel">
+              <div class="panel-header"><div><p class="panel-kicker">OPERATING POINT</p><h2>Threshold trade-off</h2></div></div>
+              <div class="operating-comparison">
+                <div class="operating-side">
+                  <span>Threshold 0.50</span>
+                  <strong>0.443</strong>
+                  <small>F1-score</small>
+                  <div><b>75.8%</b><span>Precision</span></div>
+                  <div><b>31.3%</b><span>Recall</span></div>
+                  <p>Conservative: fewer alerts, more missed fraud.</p>
+                </div>
+                <div class="operating-arrow">→</div>
+                <div class="operating-side selected-operation">
+                  <span>Threshold 0.25</span>
+                  <strong>0.502</strong>
+                  <small>F1-score</small>
+                  <div><b>54.4%</b><span>Precision</span></div>
+                  <div><b>46.5%</b><span>Recall</span></div>
+                  <p>Recommended: higher fraud coverage and F1.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel limitations-panel">
+              <div class="panel-header"><div><p class="panel-kicker">CAUTION</p><h2>Interpretation limits</h2></div></div>
+              <div class="limitations-list">
+                <div><span>01</span><p>OOF threshold tuning makes the reported F1 slightly optimistic.</p></div>
+                <div><span>02</span><p>Early stopping is performed on each validation fold.</p></div>
+                <div><span>03</span><p>Synthetic competition data may not represent real-world patterns.</p></div>
+                <div><span>04</span><p>Production threshold should use false-negative and false-positive costs.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="insights-strip">
+          <div class="insight">
+            <span class="insight-index">01</span>
+            <div><small>Business decision</small><p>Use threshold ≈0.25 for higher fraud coverage.</p></div>
+          </div>
+          <div class="insight">
+            <span class="insight-index">02</span>
+            <div><small>Next step</small><p>Use a cost-based threshold and SHAP explanations.</p></div>
+          </div>
+          <div class="insight warning">
+            <span class="insight-index">!</span>
+            <div><small>Limitation</small><p>Synthetic data; results may not transfer to live transactions.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
